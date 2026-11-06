@@ -1,0 +1,30 @@
+$ C:\Users\nisch\Desktop\Engine\.venv\Scripts\python.exe -m marketengine --config config/portfolio.yml config
+
+config       config\portfolio.yml  (sha256 0051a651b1fe2689…)
+run_id       portfolio
+provider     yfinance
+universe     AAPL, MSFT, NVDA, GOOGL, AMZN, META, AVGO, AMD, ORCL, CRM, ADBE, CSCO, INTC, TXN, QCOM, JPM, BAC, WFC, GS, MS, BLK, SCHW, V, MA, JNJ, UNH, PFE, MRK, ABBV, LLY, AMGN, TMO, XOM, CVX, COP, SLB, WMT, HD, COST, KO, PEP, MCD, NKE, SBUX, DIS, PG, CAT, DE, HON, UNP, BA, GE, QQQ, IWM, TLT, GLD, XLF, XLE, XLK, XLV, XLI, XLP
+benchmark    SPY
+window       2015-01-01 -> latest available
+calendar     align=benchmark max_ffill_days=0
+risk-free    2.0000% annual = 0.00785849% daily
+vol windows  21, 63, 252
+momentum    window=20 skip=1
+reversal    return=5 vol=20
+breakout    window=20
+portfolio   top 10, 5 bp one-way, grid [0.0, 5.0, 10.0, 25.0]
+            commission=1 bp, slippage=4 bp
+            max_weight=12%, max_participation=0.02
+            sizing=inverse_vol, vol_window=20, rebalance_every=5
+            max_gross_exposure=90%
+validation  train_fraction=80%, overfit_sharpe_drop=40%
+paths:
+  raw       data\raw\yfinance
+  curated   data\curated\portfolio
+  outputs   data\outputs\portfolio
+  reports   reports\portfolio
+  figures   reports\portfolio\figures
+  duckdb    data\marketengine.duckdb
+
+
+[exit code: 0]

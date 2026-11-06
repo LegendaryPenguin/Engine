@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import analytics, features, store, strategies
+from . import analytics, features, portfolio, store, strategies
 from .backtest import BENCHMARK_EW, BookResult, metrics_row, simulate
 from .config import Config
 from .validate import assert_split_is_clean, chronological_split
@@ -125,6 +125,9 @@ def _panel_matrices(cfg: Config, panel: pd.DataFrame) -> dict[str, object]:
     adj_open = features.adjusted_open(raw_open, close, adj_close)
     dollar_volume = close.reindex(columns=tradable) * volume.reindex(columns=tradable)
     prices = adj_close.reindex(columns=tradable)
+    port = cfg.strategies.portfolio if cfg.strategies is not None else None
+    vol_window = port.vol_window if port is not None else 20
+    vol = features.trailing_volatility(prices, vol_window)
     return {
         "tradable": tradable,
         "bench": bench,
@@ -132,21 +135,18 @@ def _panel_matrices(cfg: Config, panel: pd.DataFrame) -> dict[str, object]:
         "adj_open": adj_open,
         "dollar_volume": dollar_volume,
         "prices": prices,
+        "vol": vol,
     }
 
 
 def _capped_weights(scores: pd.DataFrame, dollar_volume: pd.DataFrame,
-                    cfg: Config, n_long: int) -> pd.DataFrame:
+                    cfg: Config, n_long: int,
+                    vol: pd.DataFrame) -> pd.DataFrame:
     port = cfg.strategies.portfolio  # type: ignore[union-attr]
-    weights = strategies.target_weights(scores, n_long)
-    return strategies.apply_portfolio_caps(
-        weights,
-        dollar_volume,
-        max_weight=port.max_weight,
-        max_participation=port.max_participation,
-        adv_window=port.adv_window,
-        assumed_nav_usd=port.assumed_nav_usd,
+    weights, _audit = portfolio.construct_portfolio(
+        scores, vol, dollar_volume, port, n_long=n_long,
     )
+    return weights
 
 
 def _book_metrics(book: BookResult, bench_book: BookResult, cfg: Config,
@@ -172,6 +172,7 @@ def run_search(cfg: Config, panel: pd.DataFrame,
     raw_open: pd.DataFrame = mats["raw_open"]  # type: ignore[assignment]
     adj_open: pd.DataFrame = mats["adj_open"]  # type: ignore[assignment]
     dollar_volume: pd.DataFrame = mats["dollar_volume"]  # type: ignore[assignment]
+    vol: pd.DataFrame = mats["vol"]  # type: ignore[assignment]
     tradable: list[str] = mats["tradable"]  # type: ignore[assignment]
     bench: str = mats["bench"]  # type: ignore[assignment]
     port = cfg.strategies.portfolio
@@ -189,7 +190,7 @@ def run_search(cfg: Config, panel: pd.DataFrame,
         breakout_window=cfg.strategies.breakout.window,
     )
     baseline_w = {
-        name: _capped_weights(frame, dollar_volume, cfg, port.n_long)
+        name: _capped_weights(frame, dollar_volume, cfg, port.n_long, vol)
         for name, frame in baseline_scores.items()
     }
     common = max(strategies.first_invested(w) for w in baseline_w.values())
@@ -227,7 +228,7 @@ def run_search(cfg: Config, panel: pd.DataFrame,
 
     for spec in trials:
         scores = _score_family(prices, spec.family, spec.params)
-        weights = _capped_weights(scores, dollar_volume, cfg, spec.n_long)
+        weights = _capped_weights(scores, dollar_volume, cfg, spec.n_long, vol)
         # Drop warmup for this trial; intersect with the fixed train window.
         try:
             first = strategies.first_invested(weights)
@@ -283,7 +284,7 @@ def run_search(cfg: Config, panel: pd.DataFrame,
 
     # ---- sealed test: winner + benchmarks, once ----
     scores = _score_family(prices, winner.family, winner.params)
-    weights = _capped_weights(scores, dollar_volume, cfg, winner.n_long)
+    weights = _capped_weights(scores, dollar_volume, cfg, winner.n_long, vol)
     first = strategies.first_invested(weights)
     w_test = weights.loc[first:].reindex(split.test_index).fillna(0.0)
     ew_test_w = pd.DataFrame(1.0 / len(tradable), index=split.test_index, columns=tradable)

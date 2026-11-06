@@ -10,6 +10,7 @@ Command line.
     python -m marketengine backtest            # scores, simulation, comparison
     python -m marketengine validate            # chronological train / test
     python -m marketengine search              # train-only grid; sealed test once
+    python -m marketengine portfolio           # construction, risk overlay, metrics
     python -m marketengine query "SELECT ..."  # SQL against the curated panel
     python -m marketengine config              # resolved config + paths
 
@@ -57,6 +58,7 @@ def _parser() -> argparse.ArgumentParser:
     sub.add_parser("backtest", help="score the three strategies and simulate them on the curated panel")
     sub.add_parser("validate", help="chronological train/test validation on the curated panel")
     sub.add_parser("search", help="train-only configuration search; sealed test for the winner only")
+    sub.add_parser("portfolio", help="portfolio construction, risk overlay, and portfolio metrics")
     sub.add_parser("config", help="print the resolved configuration and output paths")
 
     bn = sub.add_parser("bench", help="measure stage timings, fetch latency and data freshness")
@@ -99,6 +101,11 @@ def _cmd_config(cfg) -> int:
         if s.portfolio.max_weight is not None:
             print(f"            max_weight={s.portfolio.max_weight:.0%}, "
                   f"max_participation={s.portfolio.max_participation}")
+        print(f"            sizing={s.portfolio.sizing}, "
+              f"vol_window={s.portfolio.vol_window}, "
+              f"rebalance_every={s.portfolio.rebalance_every}")
+        if s.portfolio.max_gross_exposure is not None:
+            print(f"            max_gross_exposure={s.portfolio.max_gross_exposure:.0%}")
     if cfg.validation is not None:
         v = cfg.validation
         print(f"validation  train_fraction={v.train_fraction:.0%}, "
@@ -200,6 +207,15 @@ def main(argv: list[str] | None = None) -> int:
 
             panel = _store.read_curated(cfg.curated_dir)
             run_search(cfg, panel)
+            print("\ndone.")
+            return 0
+
+        if args.command == "portfolio":
+            from . import store as _store
+            from .portfolio_report import run_portfolio
+
+            panel = _store.read_curated(cfg.curated_dir)
+            run_portfolio(cfg, panel)
             print("\ndone.")
             return 0
 

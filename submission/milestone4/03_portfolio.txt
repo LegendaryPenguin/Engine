@@ -1,0 +1,16 @@
+$ C:\Users\nisch\Desktop\Engine\.venv\Scripts\python.exe -m marketengine --config config/portfolio.yml portfolio
+
+[portfolio] constructing risk-constrained books
+      sizing=inverse_vol, n_long=10, max_weight=0.12, max_gross=0.9, rebalance_every=5
+[portfolio] risk-off baseline (equal weight, daily, uncapped)
+      report -> reports\portfolio\portfolio.md
+[portfolio] summary
+      momentum     CAGR=14.9%  Sharpe=0.79  cash=10.8%  gross=89.2%
+      reversal     CAGR=15.6%  Sharpe=0.80  cash=10.7%  gross=89.3%
+      breakout     CAGR=8.1%  Sharpe=0.50  cash=10.6%  gross=89.4%
+      example    COST on 2015-02-09 raw=0.1346 -> final=0.1104 (clip)
+
+done.
+
+
+[exit code: 0]

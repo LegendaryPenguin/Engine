@@ -1,0 +1,2 @@
+strategy,date,symbol,raw_w,after_caps_w,after_gross_w,final_w,action
+momentum,2015-02-09,COST,0.13457692988362918,0.12,0.1104466514358683,0.1104466514358683,clip

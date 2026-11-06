@@ -38,9 +38,18 @@ file that shows it. The run itself is
 [`reports/validation/validation.md`](reports/validation/validation.md)
 (`config/validation.yml`).
 
+**Grading Milestone 4?** [`submission/milestone4/`](submission/milestone4/) is
+the portfolio construction and risk engine: inverse-vol sizing, position /
+participation / gross caps with a cash buffer, a rebalance schedule, and an
+audit that shows risk clipping or rejecting strategy weights.
+[`RUBRIC.md`](submission/milestone4/RUBRIC.md) maps each rubric line to the
+file that shows it. The run itself is
+[`reports/portfolio/portfolio.md`](reports/portfolio/portfolio.md)
+(`config/portfolio.yml`).
+
 [`ROADMAP.md`](ROADMAP.md) is where this goes next. The end state is a
-research engine that can identify names and, later, trade them. Milestone 3
-validates the rules out of sample. It still does not place orders.
+research engine that can identify names and, later, trade them. Milestone 4
+turns scores into a constrained book. It still does not place orders.
 
 ---
 
@@ -83,10 +92,11 @@ python -m marketengine query "SELECT symbol, count(*) FROM prices_baseline GROUP
 python -m marketengine backtest             # scores, simulation, comparison. No network
 python -m marketengine --config config/validation.yml run       # 62-name panel + validate
 python -m marketengine --config config/validation.yml validate  # train/test only. No network
+python -m marketengine --config config/portfolio.yml portfolio  # construction + risk. No network
 ```
 
-`backtest` and `validate` read the curated panel and do not download
-anything. `run` calls them when the config has `strategies:` /
+`backtest`, `validate`, and `portfolio` read the curated panel and do not
+download anything. `run` calls them when the config has `strategies:` /
 `validation:` blocks. The rules, costs, caps, and the train fraction live
 in YAML. They are not in the code.
 
@@ -184,9 +194,12 @@ config/default.yml
  strategies.py ... scores per (date, symbol). Not positions
       |
       v
+ portfolio.py .... sizing, caps, gross/cash, rebalance, risk audit
+      |
+      v
  backtest.py ..... next open, costs, book, vs SPY and equal-weight
       |
-      +--> backtest.md, three figures
+      +--> backtest.md / portfolio.md, figures
 
  bench.py ........ stage timings, fetch latency, data freshness  [network]
 ```

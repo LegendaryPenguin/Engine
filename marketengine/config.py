@@ -120,6 +120,12 @@ class PortfolioConfig:
     max_participation: float | None = None
     adv_window: int = 20
     assumed_nav_usd: float = 1_000_000.0
+    # Milestone 4 — construction / risk. Defaults preserve M2/M3 behaviour:
+    # equal weight, no gross cap, rebalance every session.
+    sizing: str = "equal"
+    vol_window: int = 20
+    max_gross_exposure: float | None = None
+    rebalance_every: int = 1
 
 
 @dataclass(frozen=True)
@@ -416,6 +422,26 @@ def _parse_strategies(section: Any) -> StrategiesConfig | None:
     if assumed_nav <= 0:
         raise ValueError("strategies.portfolio.assumed_nav_usd must be > 0")
 
+    sizing = str(port.get("sizing", "equal")).strip().lower()
+    if sizing not in ("equal", "inverse_vol"):
+        raise ValueError(
+            "strategies.portfolio.sizing must be 'equal' or 'inverse_vol', "
+            f"got {sizing!r}"
+        )
+    vol_window = int(port.get("vol_window", 20))
+    if vol_window < 2:
+        raise ValueError("strategies.portfolio.vol_window must be >= 2")
+
+    max_gross = port.get("max_gross_exposure")
+    if max_gross is not None:
+        max_gross = float(max_gross)
+        if not (0 < max_gross <= 1):
+            raise ValueError("strategies.portfolio.max_gross_exposure must be in (0, 1]")
+
+    rebalance_every = int(port.get("rebalance_every", 1))
+    if rebalance_every < 1:
+        raise ValueError("strategies.portfolio.rebalance_every must be >= 1")
+
     return StrategiesConfig(
         momentum=momentum,
         reversal=reversal,
@@ -430,6 +456,10 @@ def _parse_strategies(section: Any) -> StrategiesConfig | None:
             max_participation=max_participation,
             adv_window=adv_window,
             assumed_nav_usd=assumed_nav,
+            sizing=sizing,
+            vol_window=vol_window,
+            max_gross_exposure=max_gross,
+            rebalance_every=rebalance_every,
         ),
     )
 

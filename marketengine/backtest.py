@@ -31,7 +31,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from . import analytics, features, plots, store, strategies
+from . import analytics, features, plots, portfolio, store, strategies
 from .config import Config
 
 
@@ -320,10 +320,12 @@ class PreparedBooks:
     scores: dict[str, pd.DataFrame]
     weights: dict[str, pd.DataFrame]
     dollar_volume: pd.DataFrame
+    audits: dict[str, pd.DataFrame] = field(default_factory=dict)
+    vol: pd.DataFrame | None = None
 
 
 def prepare_books(cfg: Config, panel: pd.DataFrame) -> PreparedBooks:
-    """Score the panel and build capped target weights. No simulation yet.
+    """Score the panel and build risk-constrained target weights. No simulation yet.
 
     Separating prepare from simulate is what makes the same backtester
     reusable for a full-sample run and for chronological train/test
@@ -355,6 +357,7 @@ def prepare_books(cfg: Config, panel: pd.DataFrame) -> PreparedBooks:
     dollar_volume = close.reindex(columns=tradable) * volume.reindex(columns=tradable)
 
     prices = adj_close.reindex(columns=tradable)
+    vol = features.trailing_volatility(prices, spec.portfolio.vol_window)
     score_map = strategies.score_all(
         prices,
         momentum_window=spec.momentum.window,
@@ -363,24 +366,22 @@ def prepare_books(cfg: Config, panel: pd.DataFrame) -> PreparedBooks:
         reversal_vol_window=spec.reversal.vol_window,
         breakout_window=spec.breakout.window,
     )
-    weight_map = {
-        name: strategies.target_weights(frame, spec.portfolio.n_long)
-        for name, frame in score_map.items()
-    }
-    weight_map = {
-        name: strategies.apply_portfolio_caps(
-            frame,
-            dollar_volume,
-            max_weight=spec.portfolio.max_weight,
-            max_participation=spec.portfolio.max_participation,
-            adv_window=spec.portfolio.adv_window,
-            assumed_nav_usd=spec.portfolio.assumed_nav_usd,
+    weight_map: dict[str, pd.DataFrame] = {}
+    audit_map: dict[str, pd.DataFrame] = {}
+    for name, frame in score_map.items():
+        w, audit = portfolio.construct_portfolio(
+            frame, vol, dollar_volume, spec.portfolio,
         )
-        for name, frame in weight_map.items()
-    }
+        weight_map[name] = w
+        audit_map[name] = audit
     common = max(strategies.first_invested(w) for w in weight_map.values())
     weight_map = {name: frame.loc[common:] for name, frame in weight_map.items()}
     score_window = {name: frame.loc[common:] for name, frame in score_map.items()}
+    audit_map = {
+        name: (a.loc[pd.to_datetime(a["date"]) >= common].reset_index(drop=True)
+               if len(a) else a)
+        for name, a in audit_map.items()
+    }
     return PreparedBooks(
         common_start=common,
         tradable=tradable,
@@ -389,6 +390,8 @@ def prepare_books(cfg: Config, panel: pd.DataFrame) -> PreparedBooks:
         scores=score_window,
         weights=weight_map,
         dollar_volume=dollar_volume.loc[common:],
+        audits=audit_map,
+        vol=vol.loc[common:],
     )
 
 
