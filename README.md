@@ -47,9 +47,18 @@ file that shows it. The run itself is
 [`reports/portfolio/portfolio.md`](reports/portfolio/portfolio.md)
 (`config/portfolio.yml`).
 
-[`ROADMAP.md`](ROADMAP.md) is where this goes next. The end state is a
-research engine that can identify names and, later, trade them. Milestone 4
-turns scores into a constrained book. It still does not place orders.
+**Grading Milestone 5?** [`submission/milestone5/`](submission/milestone5/) is
+the end-to-end paper workflow: one command runs data → features → scores →
+portfolio/risk → a recommendation report (ADD/HOLD/REDUCE/EXIT) → proposed
+orders → local (or Alpaca) paper fills, with a JSONL run log.
+[`RUBRIC.md`](submission/milestone5/RUBRIC.md) maps each rubric line to the
+file that shows it. The run itself is
+[`reports/paper/paper.md`](reports/paper/paper.md)
+(`config/paper.yml`).
+
+[`ROADMAP.md`](ROADMAP.md) is where this goes next. Milestone 5 places
+**paper** orders (local simulation by default; Alpaca paper when configured).
+It still does not place live money.
 
 ---
 
@@ -93,12 +102,14 @@ python -m marketengine backtest             # scores, simulation, comparison. No
 python -m marketengine --config config/validation.yml run       # 62-name panel + validate
 python -m marketengine --config config/validation.yml validate  # train/test only. No network
 python -m marketengine --config config/portfolio.yml portfolio  # construction + risk. No network
+python -m marketengine --config config/paper.yml run            # full pipeline + paper trading
+python -m marketengine --config config/paper.yml paper          # recommendations + paper fills. No network
 ```
 
-`backtest`, `validate`, and `portfolio` read the curated panel and do not
-download anything. `run` calls them when the config has `strategies:` /
-`validation:` blocks. The rules, costs, caps, and the train fraction live
-in YAML. They are not in the code.
+`backtest`, `validate`, `portfolio`, and `paper` read the curated panel and
+do not download anything. `run` calls them when the config has
+`strategies:` / `validation:` / `paper:` blocks. The rules, costs, caps,
+and the train fraction live in YAML. They are not in the code.
 
 `analyze` is the one used most while iterating: it re-reads the curated
 Parquet and touches no network, so changing a metric or a chart costs no
@@ -107,7 +118,7 @@ API calls and no waiting.
 ### Tests
 
 ```bash
-./.venv/bin/pytest -q      # 152 passed, 2 skipped without Alpaca credentials
+./.venv/bin/pytest -q      # 168 passed, 2 skipped without Alpaca credentials
 ```
 
 Two tests hit the network and the rest do not. The provider adapters are
@@ -115,7 +126,7 @@ tested against stub responses; the analytics are tested against hand-computed
 closed forms rather than against their own output. The exceptions are two
 live-Alpaca tests that check the real API still returns what the adapter
 expects — they skip automatically when `.env` has no credentials, so a clean
-clone reports 121 passed, 2 skipped.
+clone reports 168 passed, 2 skipped.
 
 ---
 
@@ -139,9 +150,11 @@ cp .env.example .env    # add ALPACA_API_KEY_ID and ALPACA_API_SECRET_KEY
 ./.venv/bin/python -m marketengine --config config/alpaca.yml run
 ```
 
-Paper keys work — the pipeline only reads market data and never places an
-order. Credentials come from the environment or `.env`, never from the
-config file, so configs are safe to commit.
+Paper keys work for market data and for Milestone 5 paper orders.
+Credentials come from the environment or `.env`, never from the config
+file, so configs are safe to commit. The default `config/paper.yml` uses
+the **local** paper broker (no keys). Set `paper.broker: alpaca` and
+`paper.submit_orders: true` to submit against Alpaca's paper endpoint.
 
 Both providers implement one interface (`providers/base.py`) and return the
 same schema, so `provider:` is the only line that changes. Two things about
@@ -199,7 +212,13 @@ config/default.yml
       v
  backtest.py ..... next open, costs, book, vs SPY and equal-weight
       |
-      +--> backtest.md / portfolio.md, figures
+      v
+ recommend.py .... ADD/HOLD/REDUCE/EXIT + proposed share orders
+      |
+      v
+ broker.py ....... local paper ledger | Alpaca paper API
+      |
+      +--> backtest.md / portfolio.md / paper.md, figures
 
  bench.py ........ stage timings, fetch latency, data freshness  [network]
 ```

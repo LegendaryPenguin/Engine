@@ -1,0 +1,11 @@
+decision_date,symbol,side,action,delta_weight,notional_usd,shares,price,reason
+2026-11-18,BLK,BUY,ADD,0.08479514408,8479.514408,7,1169.209961,score=0.790; rank=14/62; current=0.00% → target=8.48% (Δ=+8.48%); vol=2.14%; new long from cash
+2026-11-18,COST,BUY,ADD,0.110070584,11007.0584,10,1096.619995,score=0.984; rank=2/62; current=0.00% → target=11.01% (Δ=+11.01%); risk=clip; vol=1.49%; new long from cash
+2026-11-18,HD,BUY,ADD,0.07505790541,7505.790541,22,337.6400146,score=0.887; rank=8/62; current=0.00% → target=7.51% (Δ=+7.51%); risk=scale; vol=2.48%; new long from cash
+2026-11-18,JNJ,BUY,ADD,0.1098131067,10981.31067,40,272.7000122,score=0.871; rank=9/62; current=0.00% → target=10.98% (Δ=+10.98%); risk=scale; vol=1.73%; new long from cash
+2026-11-18,LLY,BUY,ADD,0.07505189991,7505.189991,5,1382.75,score=0.968; rank=3/62; current=0.00% → target=7.51% (Δ=+7.51%); risk=scale; vol=2.41%; new long from cash
+2026-11-18,MCD,BUY,ADD,0.08930436004,8930.436004,32,274.0299988,score=1.000; rank=1/62; current=0.00% → target=8.93% (Δ=+8.93%); risk=scale; vol=2.02%; new long from cash
+2026-11-18,PEP,BUY,ADD,0.1067772411,10677.72411,75,141.8699951,score=0.839; rank=11/62; current=0.00% → target=10.68% (Δ=+10.68%); vol=1.86%; new long from cash
+2026-11-18,SBUX,BUY,ADD,0.0902681566,9026.81566,82,109.1100006,score=0.935; rank=5/62; current=0.00% → target=9.03% (Δ=+9.03%); risk=scale; vol=2.02%; new long from cash
+2026-11-18,TXN,BUY,ADD,0.04879101826,4879.101826,16,292.4299927,score=0.855; rank=10/62; current=0.00% → target=4.88% (Δ=+4.88%); risk=scale; vol=3.68%; new long from cash
+2026-11-18,WMT,BUY,ADD,0.110070584,11007.0584,86,127.3600006,score=0.903; rank=7/62; current=0.00% → target=11.01% (Δ=+11.01%); risk=clip; vol=1.62%; new long from cash

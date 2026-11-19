@@ -346,33 +346,39 @@ Nothing here is allowed to touch the test period until the method is fixed.
 
 ---
 
-## Phase 9 — Daily operation on paper
+## Phase 9 — Daily operation on paper  ✅ MILESTONE 5 (core path)
 
-Paper trading, which is where the assumptions get audited by reality.
+Milestone 5 ships the coursework path: one command runs data → features →
+scores → risk-constrained targets → ADD/HOLD/REDUCE/EXIT recommendations →
+proposed orders → paper fills (local ledger by default, Alpaca paper when
+configured). Evidence in `submission/milestone5/`.
 
-**Work**
+**Built**
 
-- A scheduled daily job: ingest → clean → features → scores → target
-  weights → orders, against Alpaca paper. Aborts loudly on any phase-4 SLA
-  breach rather than trading on stale data.
-- Reconciliation: expected fill price vs actual, expected position vs
-  actual, every day, written to a table. This is the number that reveals
-  whether the phase-7 cost model was honest.
-- Divergence alerting: paper P&L vs the backtest's prediction for the same
-  period. They will differ; the size and the sign of the difference is the
-  finding.
-- A one-page daily digest: positions, trades, the reconciliation delta, any
-  quality flags on the bars that drove today's decisions.
+- `config/paper.yml` + `paper:` config block.
+- `recommend.py` — actions, quantitative reasons, share orders.
+- `broker.py` — `LocalPaperBroker` (documented on-disk simulation) and
+  `AlpacaPaperBroker` (paper API, submit gated by `submit_orders`).
+- `paper_report.py` / CLI `paper` — digest with scores, actions, targets,
+  risk stats, orders, fills, errors.
+- JSONL run log + `paper_run.json` for reproducibility.
+- Optional refuse when the newest bar looks provisional
+  (`require_closed_session`).
+
+**Still open (operations hardening beyond the graded milestone)**
+
+- Unattended 20-session cron with phase-4 freshness SLA hard-fail.
+- Fill-price and position reconciliation vs the next-open simulator every day.
+- Divergence alerting vs the backtest prediction for the same window.
+- Point-in-time `source` / `ingested_at_utc` on every bar (phase 2).
 
 **Exit criteria**
 
-- 9.1 The job runs unattended for 20 consecutive sessions with no manual
-  intervention.
-- 9.2 Every order traces to a stored score, which traces to stored features,
-  which trace to stored bars with a `source` and an `ingested_at_utc`.
-- 9.3 Realised slippage is measured and compared to the assumed cost. If
-  realised is worse, the backtest's cost assumption is raised to match and
-  every headline number is regenerated.
-- 9.4 Zero trades executed on stale or provisional data, proven from the logs.
-- 9.5 No real money until 9.1–9.4 hold and the phase-8 test-period result
-  survives the realised cost from 9.3.
+| # | Criterion | Status |
+|---|---|---|
+| 9.1 | The job runs unattended for 20 consecutive sessions with no manual intervention | open — ops, not graded |
+| 9.2a | Every order traces to a stored score, target weight, and decision date | pass — `paper_recommendations.csv`, `paper_orders.csv`, `paper_run.json` |
+| 9.2b | Full bar-level `source` / `ingested_at_utc` lineage | open — needs phase 2 |
+| 9.3 | Realised slippage measured vs assumed cost | open — needs live Alpaca fill history |
+| 9.4 | Zero trades on stale/provisional data when the rail is on | pass — `require_closed_session` |
+| 9.5 | No real money until 9.1–9.4 hold | pass — local / Alpaca **paper** only; live trading not wired |

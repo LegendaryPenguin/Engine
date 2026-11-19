@@ -1,0 +1,12 @@
+$ C:\Users\nisch\Desktop\Engine-1\.venv\Scripts\python.exe -m marketengine --config config/paper.yml paper
+
+[paper] scoring -> targets -> recommendations -> orders
+      strategy=momentum  broker=local  nav=$100,000  submit_orders=False
+      decision 2026-11-18  actions={'HOLD': 52, 'ADD': 10}  orders=10
+      report -> reports\paper\paper.md
+      equity=$99,955.81  cash=$11,567.24  fills=10
+
+done.
+
+
+[exit code: 0]

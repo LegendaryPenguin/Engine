@@ -12,7 +12,8 @@ nothing.
     analyze  curated  -> data/outputs/<run_id>/*.csv + figures
     report   all      -> reports/<run_id>/summary.md + run_manifest.json
 
-`run` is all four in order.
+`run` is all four in order, then backtest / validation / paper when the
+matching config blocks are present.
 """
 
 from __future__ import annotations
@@ -192,4 +193,9 @@ def run(cfg: Config, *, refresh: bool = False) -> dict[str, Path]:
 
         result = run_validation(cfg, panel)
         paths["validation"] = Path(result.report_path)
+    if cfg.paper is not None:
+        from .paper_report import run_paper
+
+        result = run_paper(cfg, panel)
+        paths["paper"] = Path(result.report_path)
     return paths

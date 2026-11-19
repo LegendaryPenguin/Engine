@@ -1,0 +1,63 @@
+decision_date,symbol,action,score,score_rank,current_weight,target_weight,delta_weight,risk_action,reason
+2026-11-18,COST,ADD,0.9838709677,2,0,0.110070584,0.110070584,clip,score=0.984; rank=2/62; current=0.00% → target=11.01% (Δ=+11.01%); risk=clip; vol=1.49%; new long from cash
+2026-11-18,WMT,ADD,0.9032258065,7,0,0.110070584,0.110070584,clip,score=0.903; rank=7/62; current=0.00% → target=11.01% (Δ=+11.01%); risk=clip; vol=1.62%; new long from cash
+2026-11-18,JNJ,ADD,0.8709677419,9,0,0.1098131067,0.1098131067,scale,score=0.871; rank=9/62; current=0.00% → target=10.98% (Δ=+10.98%); risk=scale; vol=1.73%; new long from cash
+2026-11-18,PEP,ADD,0.8387096774,11,0,0.1067772411,0.1067772411,keep,score=0.839; rank=11/62; current=0.00% → target=10.68% (Δ=+10.68%); vol=1.86%; new long from cash
+2026-11-18,SBUX,ADD,0.935483871,5,0,0.0902681566,0.0902681566,scale,score=0.935; rank=5/62; current=0.00% → target=9.03% (Δ=+9.03%); risk=scale; vol=2.02%; new long from cash
+2026-11-18,MCD,ADD,1,1,0,0.08930436004,0.08930436004,scale,score=1.000; rank=1/62; current=0.00% → target=8.93% (Δ=+8.93%); risk=scale; vol=2.02%; new long from cash
+2026-11-18,BLK,ADD,0.7903225806,14,0,0.08479514408,0.08479514408,keep,score=0.790; rank=14/62; current=0.00% → target=8.48% (Δ=+8.48%); vol=2.14%; new long from cash
+2026-11-18,HD,ADD,0.8870967742,8,0,0.07505790541,0.07505790541,scale,score=0.887; rank=8/62; current=0.00% → target=7.51% (Δ=+7.51%); risk=scale; vol=2.48%; new long from cash
+2026-11-18,LLY,ADD,0.9677419355,3,0,0.07505189991,0.07505189991,scale,score=0.968; rank=3/62; current=0.00% → target=7.51% (Δ=+7.51%); risk=scale; vol=2.41%; new long from cash
+2026-11-18,TXN,ADD,0.8548387097,10,0,0.04879101826,0.04879101826,scale,score=0.855; rank=10/62; current=0.00% → target=4.88% (Δ=+4.88%); risk=scale; vol=3.68%; new long from cash
+2026-11-18,AAPL,HOLD,0.7258064516,18,0,0,0,none,score=0.726; rank=18/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.73%; within hold_band=1.00%
+2026-11-18,ABBV,HOLD,0.564516129,28,0,0,0,none,score=0.565; rank=28/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.30%; within hold_band=1.00%
+2026-11-18,ADBE,HOLD,0.1935483871,51,0,0,0,none,score=0.194; rank=51/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.43%; within hold_band=1.00%
+2026-11-18,AMD,HOLD,0.2580645161,47,0,0,0,none,score=0.258; rank=47/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=7.72%; within hold_band=1.00%
+2026-11-18,AMGN,HOLD,0.7741935484,15,0,0,0,none,score=0.774; rank=15/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.73%; within hold_band=1.00%
+2026-11-18,AMZN,HOLD,0.4516129032,35,0,0,0,none,score=0.452; rank=35/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.67%; within hold_band=1.00%
+2026-11-18,AVGO,HOLD,0.5967741935,26,0,0,0,none,score=0.597; rank=26/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=4.59%; within hold_band=1.00%
+2026-11-18,BA,HOLD,0.09677419355,57,0,0,0,none,score=0.097; rank=57/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.87%; within hold_band=1.00%
+2026-11-18,BAC,HOLD,0.4193548387,37,0,0,0,none,score=0.419; rank=37/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.60%; within hold_band=1.00%
+2026-11-18,CAT,HOLD,0.04838709677,60,0,0,0,none,score=0.048; rank=60/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=3.81%; within hold_band=1.00%
+2026-11-18,COP,HOLD,0.3709677419,40,0,0,0,none,score=0.371; rank=40/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.30%; within hold_band=1.00%
+2026-11-18,CRM,HOLD,0.06451612903,59,0,0,0,none,score=0.065; rank=59/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.78%; within hold_band=1.00%
+2026-11-18,CSCO,HOLD,0.1451612903,54,0,0,0,none,score=0.145; rank=54/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=3.13%; within hold_band=1.00%
+2026-11-18,CVX,HOLD,0.3387096774,42,0,0,0,none,score=0.339; rank=42/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.85%; within hold_band=1.00%
+2026-11-18,DE,HOLD,0.6451612903,23,0,0,0,none,score=0.645; rank=23/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.60%; within hold_band=1.00%
+2026-11-18,DIS,HOLD,0.8064516129,13,0,0,0,none,score=0.806; rank=13/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.77%; within hold_band=1.00%
+2026-11-18,GE,HOLD,0.9516129032,4,0,0,0,scale,score=0.952; rank=4/62; current=0.00% → target=0.00% (Δ=+0.00%); risk=scale; vol=2.67%; within hold_band=1.00%
+2026-11-18,GLD,HOLD,0.2419354839,48,0,0,0,none,score=0.242; rank=48/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.87%; within hold_band=1.00%
+2026-11-18,GOOGL,HOLD,0.08064516129,58,0,0,0,none,score=0.081; rank=58/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=3.32%; within hold_band=1.00%
+2026-11-18,GS,HOLD,0.5,32,0,0,0,none,score=0.500; rank=32/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.51%; within hold_band=1.00%
+2026-11-18,HON,HOLD,0.6774193548,21,0,0,0,none,score=0.677; rank=21/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.07%; within hold_band=1.00%
+2026-11-18,INTC,HOLD,0.01612903226,62,0,0,0,none,score=0.016; rank=62/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=8.07%; within hold_band=1.00%
+2026-11-18,IWM,HOLD,0.4032258065,38,0,0,0,none,score=0.403; rank=38/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.61%; within hold_band=1.00%
+2026-11-18,JPM,HOLD,0.4677419355,34,0,0,0,none,score=0.468; rank=34/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.88%; within hold_band=1.00%
+2026-11-18,KO,HOLD,0.8225806452,12,0,0,0,none,score=0.823; rank=12/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.30%; within hold_band=1.00%
+2026-11-18,MA,HOLD,0.7419354839,17,0,0,0,none,score=0.742; rank=17/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.91%; within hold_band=1.00%
+2026-11-18,META,HOLD,0.1612903226,53,0,0,0,none,score=0.161; rank=53/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.61%; within hold_band=1.00%
+2026-11-18,MRK,HOLD,0.3870967742,39,0,0,0,none,score=0.387; rank=39/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.10%; within hold_band=1.00%
+2026-11-18,MS,HOLD,0.6129032258,25,0,0,0,none,score=0.613; rank=25/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.33%; within hold_band=1.00%
+2026-11-18,MSFT,HOLD,0.3225806452,43,0,0,0,none,score=0.323; rank=43/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.38%; within hold_band=1.00%
+2026-11-18,NKE,HOLD,0.2903225806,45,0,0,0,none,score=0.290; rank=45/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.68%; within hold_band=1.00%
+2026-11-18,NVDA,HOLD,0.03225806452,61,0,0,0,none,score=0.032; rank=61/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=3.18%; within hold_band=1.00%
+2026-11-18,ORCL,HOLD,0.1129032258,56,0,0,0,none,score=0.113; rank=56/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=5.01%; within hold_band=1.00%
+2026-11-18,PFE,HOLD,0.3548387097,41,0,0,0,none,score=0.355; rank=41/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.50%; within hold_band=1.00%
+2026-11-18,PG,HOLD,0.9193548387,6,0,0,0,scale,score=0.919; rank=6/62; current=0.00% → target=0.00% (Δ=+0.00%); risk=scale; vol=1.75%; within hold_band=1.00%
+2026-11-18,QCOM,HOLD,0.3064516129,44,0,0,0,none,score=0.306; rank=44/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=4.27%; within hold_band=1.00%
+2026-11-18,QQQ,HOLD,0.1774193548,52,0,0,0,none,score=0.177; rank=52/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.25%; within hold_band=1.00%
+2026-11-18,SCHW,HOLD,0.5806451613,27,0,0,0,none,score=0.581; rank=27/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.41%; within hold_band=1.00%
+2026-11-18,SLB,HOLD,0.435483871,36,0,0,0,none,score=0.435; rank=36/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.40%; within hold_band=1.00%
+2026-11-18,TLT,HOLD,0.5161290323,31,0,0,0,none,score=0.516; rank=31/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=0.77%; within hold_band=1.00%
+2026-11-18,TMO,HOLD,0.5322580645,30,0,0,0,none,score=0.532; rank=30/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.00%; within hold_band=1.00%
+2026-11-18,UNH,HOLD,0.2096774194,50,0,0,0,none,score=0.210; rank=50/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.85%; within hold_band=1.00%
+2026-11-18,UNP,HOLD,0.7096774194,19,0,0,0,none,score=0.710; rank=19/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.76%; within hold_band=1.00%
+2026-11-18,V,HOLD,0.6612903226,22,0,0,0,none,score=0.661; rank=22/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.72%; within hold_band=1.00%
+2026-11-18,WFC,HOLD,0.5483870968,29,0,0,0,none,score=0.548; rank=29/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.57%; within hold_band=1.00%
+2026-11-18,XLE,HOLD,0.2258064516,49,0,0,0,none,score=0.226; rank=49/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.06%; within hold_band=1.00%
+2026-11-18,XLF,HOLD,0.6290322581,24,0,0,0,none,score=0.629; rank=24/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.45%; within hold_band=1.00%
+2026-11-18,XLI,HOLD,0.4838709677,33,0,0,0,none,score=0.484; rank=33/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.63%; within hold_band=1.00%
+2026-11-18,XLK,HOLD,0.1290322581,55,0,0,0,none,score=0.129; rank=55/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.83%; within hold_band=1.00%
+2026-11-18,XLP,HOLD,0.7580645161,16,0,0,0,none,score=0.758; rank=16/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.52%; within hold_band=1.00%
+2026-11-18,XLV,HOLD,0.6935483871,20,0,0,0,none,score=0.694; rank=20/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.38%; within hold_band=1.00%
+2026-11-18,XOM,HOLD,0.2741935484,46,0,0,0,none,score=0.274; rank=46/62; current=0.00% → target=0.00% (Δ=+0.00%); vol=2.13%; within hold_band=1.00%

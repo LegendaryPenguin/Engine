@@ -148,6 +148,32 @@ class ValidationConfig:
     overfitting_sharpe_drop: float
 
 
+VALID_PAPER_BROKERS = ("local", "alpaca")
+
+
+@dataclass(frozen=True)
+class PaperConfig:
+    """Milestone 5 — daily recommendations and paper execution.
+
+    Credentials never live here. Alpaca keys come from the environment /
+    `.env`, same as the market-data provider.
+    """
+
+    strategy: str
+    broker: str
+    nav_usd: float
+    # Weight-delta band: |target - current| below this is HOLD (no order).
+    hold_band: float
+    # Ignore proposed trades smaller than this weight fraction of NAV.
+    min_trade_weight: float
+    # When True and broker=alpaca, submit live paper orders. Local broker
+    # always "executes" into its on-disk ledger; this flag is ignored there.
+    submit_orders: bool
+    # Refuse to recommend when the newest curated bar looks provisional.
+    require_closed_session: bool
+    state_dir: Path
+
+
 @dataclass(frozen=True)
 class Config:
     run_id: str
@@ -162,6 +188,7 @@ class Config:
     source_sha256: str
     strategies: StrategiesConfig | None = None
     validation: ValidationConfig | None = None
+    paper: PaperConfig | None = None
     raw: dict[str, Any] = field(repr=False, default_factory=dict)
 
     # ---- where things go -------------------------------------------
@@ -321,6 +348,7 @@ def load_config(path: str | Path) -> Config:
 
     strategies = _parse_strategies(doc.get("strategies"))
     validation = _parse_validation(doc.get("validation"))
+    paper = _parse_paper(doc.get("paper"), strategies)
 
     return Config(
         run_id=run_id,
@@ -335,6 +363,7 @@ def load_config(path: str | Path) -> Config:
         source_sha256=sha,
         strategies=strategies,
         validation=validation,
+        paper=paper,
         raw=doc,
     )
 
@@ -476,6 +505,51 @@ def _parse_validation(section: Any) -> ValidationConfig | None:
     if not (0 < drop < 1):
         raise ValueError("validation.overfitting_sharpe_drop must be in (0, 1)")
     return ValidationConfig(train_fraction=frac, overfitting_sharpe_drop=drop)
+
+
+def _parse_paper(section: Any, strategies: StrategiesConfig | None) -> PaperConfig | None:
+    """Parse the Milestone 5 paper block. Absent means `paper` refuses."""
+    if section is None:
+        return None
+    if not isinstance(section, dict):
+        raise ValueError("paper: expected a mapping")
+    if strategies is None:
+        raise ValueError("paper: requires a `strategies:` section (scores and targets)")
+
+    from . import strategies as strat_mod
+
+    strategy = str(_require(section, "strategy", "paper")).strip().lower()
+    if strategy not in strat_mod.NAMES:
+        raise ValueError(
+            f"paper.strategy must be one of {strat_mod.NAMES}, got {strategy!r}"
+        )
+    broker = str(section.get("broker", "local")).strip().lower()
+    if broker not in VALID_PAPER_BROKERS:
+        raise ValueError(
+            f"paper.broker must be one of {VALID_PAPER_BROKERS}, got {broker!r}"
+        )
+    nav = float(section.get("nav_usd", strategies.portfolio.assumed_nav_usd))
+    if nav <= 0:
+        raise ValueError("paper.nav_usd must be > 0")
+    hold_band = float(section.get("hold_band", 0.01))
+    if not (0 <= hold_band < 1):
+        raise ValueError("paper.hold_band must be in [0, 1)")
+    min_trade = float(section.get("min_trade_weight", 0.002))
+    if not (0 <= min_trade < 1):
+        raise ValueError("paper.min_trade_weight must be in [0, 1)")
+    submit = bool(section.get("submit_orders", False))
+    require_closed = bool(section.get("require_closed_session", True))
+    state_dir = Path(str(section.get("state_dir", "data/paper")))
+    return PaperConfig(
+        strategy=strategy,
+        broker=broker,
+        nav_usd=nav,
+        hold_band=hold_band,
+        min_trade_weight=min_trade,
+        submit_orders=submit,
+        require_closed_session=require_closed,
+        state_dir=state_dir,
+    )
 
 
 def _at_least(section: dict[str, Any], key: str, where: str, minimum: int) -> int:
