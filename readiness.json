@@ -1,0 +1,114 @@
+{
+  "generated_at_utc": "2026-12-11T22:27:42.434208+00:00",
+  "stage": "paper_research",
+  "ready_for_live": false,
+  "expected_session": "2026-12-10",
+  "account": {
+    "first_session": "2026-12-10",
+    "last_session": "2026-12-10",
+    "observations": 1,
+    "timely_observations": 1,
+    "delayed_observations": 0,
+    "executions": {
+      "frozen_momentum": 0,
+      "equal_weight": 0,
+      "spy_hold": 0
+    },
+    "costs": {
+      "frozen_momentum": 0.0,
+      "equal_weight": 0.0,
+      "spy_hold": 0.0
+    },
+    "worst_drawdown": {
+      "frozen_momentum": 0.0,
+      "equal_weight": 0.0,
+      "spy_hold": 0.0
+    },
+    "nav": {
+      "frozen_momentum": 100000.0,
+      "equal_weight": 100000.0,
+      "spy_hold": 100000.0
+    },
+    "paused": false,
+    "total_returns": {
+      "frozen_momentum": 0.0,
+      "equal_weight": 0.0,
+      "spy_hold": 0.0
+    }
+  },
+  "gates": [
+    {
+      "name": "Account reconciliation",
+      "status": "pass",
+      "detail": "Cash, holdings, costs, returns and checkpoint agree"
+    },
+    {
+      "name": "Latest expected session",
+      "status": "pass",
+      "detail": "Expected 2026-12-10"
+    },
+    {
+      "name": "Ten timely observations for first review",
+      "status": "collecting",
+      "detail": "Operational checkpoint only; not evidence of profitability"
+    },
+    {
+      "name": "Forward observation window",
+      "status": "collecting",
+      "detail": "Planning minimum of 40 timely exchange sessions; time alone cannot approve trading"
+    },
+    {
+      "name": "Three executed strategy allocations",
+      "status": "collecting",
+      "detail": "Includes initial entry; review subsequent rebalance behavior"
+    },
+    {
+      "name": "Missed observations",
+      "status": "pass",
+      "detail": "Retrospective catch-up is not uninterrupted forward operation"
+    },
+    {
+      "name": "Drawdown pause",
+      "status": "pass",
+      "detail": "A pause requires review; it is not a capital guarantee"
+    },
+    {
+      "name": "Recent hosted run outcomes",
+      "status": "pass",
+      "detail": "0 unsuccessful among 2 completed runs in the retrieved window"
+    },
+    {
+      "name": "Current simulation step",
+      "status": "pass",
+      "detail": "success"
+    },
+    {
+      "name": "User-approved pilot and loss budget",
+      "status": "required",
+      "detail": "Dollar budget, tolerable loss, horizon and jurisdiction remain unset"
+    },
+    {
+      "name": "Broker-paper execution evidence",
+      "status": "required",
+      "detail": "Synthetic marks and offline order rehearsals are not broker executions"
+    },
+    {
+      "name": "Taxable-account and crypto integration",
+      "status": "required",
+      "detail": "FIFO foundation exists separately; actual tax lots, corporate actions and Gemini remain unconnected"
+    },
+    {
+      "name": "Investment advantage after costs and risk",
+      "status": "required",
+      "detail": "No reliable advantage established; require independent review of fresh evidence"
+    },
+    {
+      "name": "Live deployment and explicit approval",
+      "status": "required",
+      "detail": "No live order adapter, capital, keys or automatic promotion enabled"
+    }
+  ],
+  "code_revision": "7131e53480cf1a1d1d6d84661d2caa61579c0306",
+  "workflow_run": "48889061138",
+  "policy_hash": "4cfb024c3a713b4751e42dfc0f6c5abe7d3b5554dcc14aa1ddc10596c4b0bf87"
+}

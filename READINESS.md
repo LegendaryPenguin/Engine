@@ -1,0 +1,38 @@
+# Portfolio readiness checkpoint
+
+**Real money: NOT ENABLED. No date or score automatically changes this.**
+
+Generated 2026-12-11T22:27:42.434208+00:00. Expected market session: 2026-12-10.
+
+Observed **1 sessions**, including **1 timely** and **0 delayed**. Last observation: 2026-12-10. Executed strategy allocations: **0**.
+
+| Simulated book | NAV | Total return | Worst drawdown | Modeled costs |
+|---|---:|---:|---:|---:|
+| frozen_momentum | $100,000.00 | 0.00% | 0.00% | $0.00 |
+| equal_weight | $100,000.00 | 0.00% | 0.00% | $0.00 |
+| spy_hold | $100,000.00 | 0.00% | 0.00% | $0.00 |
+
+Returns cover only this fictional account's observed history. Exposure differs across books; these are not risk-matched or after-tax results.
+
+| Check | Status | Evidence or missing work |
+|---|---|---|
+| Account reconciliation | pass | Cash, holdings, costs, returns and checkpoint agree |
+| Latest expected session | pass | Expected 2026-12-10 |
+| Ten timely observations for first review | collecting | Operational checkpoint only; not evidence of profitability |
+| Forward observation window | collecting | Planning minimum of 40 timely exchange sessions; time alone cannot approve trading |
+| Three executed strategy allocations | collecting | Includes initial entry; review subsequent rebalance behavior |
+| Missed observations | pass | Retrospective catch-up is not uninterrupted forward operation |
+| Drawdown pause | pass | A pause requires review; it is not a capital guarantee |
+| Recent hosted run outcomes | pass | 0 unsuccessful among 2 completed runs in the retrieved window |
+| Current simulation step | pass | success |
+| User-approved pilot and loss budget | required | Dollar budget, tolerable loss, horizon and jurisdiction remain unset |
+| Broker-paper execution evidence | required | Synthetic marks and offline order rehearsals are not broker executions |
+| Taxable-account and crypto integration | required | FIFO foundation exists separately; actual tax lots, corporate actions and Gemini remain unconnected |
+| Investment advantage after costs and risk | required | No reliable advantage established; require independent review of fresh evidence |
+| Live deployment and explicit approval | required | No live order adapter, capital, keys or automatic promotion enabled |
+
+## How to use the timeline
+
+Two weeks is a first operational review. A planning window of 8–12 weeks of forward paper operation can support discussion of a small supervised pilot only when the other checks are satisfied. It cannot establish a long-term investing edge. This is a review plan, not a promised launch date. The existing equity policy rebalances every 21 sessions, so two weeks may contain only its initial allocation.
+
+A small pilot would test actual execution and operational behavior with an agreed loss budget. No trading strategy, stop rule, or ML system can guarantee preservation of the deposit. This project is not an unattended real-money service.
