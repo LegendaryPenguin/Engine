@@ -5,6 +5,8 @@ describes scheduled, laptop-independent paper observations and a bounded search
 of 100 rule variations plus three ML baselines. No real-money orders or automatic
 strategy promotion are enabled. [Account status](https://github.com/LegendaryPenguin/Engine/blob/codex/paper-state/STATUS.md)
 and [run history](https://github.com/LegendaryPenguin/Engine/actions/workflows/cloud-paper.yml).
+The [readiness checkpoint](https://github.com/LegendaryPenguin/Engine/blob/codex/paper-state/READINESS.md)
+tracks actual observations and remaining requirements. Time elapsed never enables real-money trading.
 
 A reproducible daily market-data and analytics pipeline. Point it at a list
 of tickers and it downloads the history, cleans and aligns it, computes
