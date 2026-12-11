@@ -1,0 +1,10 @@
+symbol,role,first_date,last_date,rows,raw_rows_in_window,observed_bars,expected_sessions_in_span,coverage_pct,rows_quarantined,gaps_found,gaps_forward_filled,rows_dropped_missing,flag_missing_session,flag_forward_filled,flag_duplicate_date,flag_nonpositive_price,flag_ohlc_inconsistent,flag_extreme_return,flag_stale_price,flag_zero_volume,adj_close_equals_close,short_history
+DEMO01,universe,2021-01-04,2022-11-04,479,480,479,480,99.79,1,1,0,1,1,0,0,0,1,0,0,0,True,False
+DEMO02,universe,2021-01-04,2022-11-04,479,479,479,480,99.79,0,1,0,1,1,0,0,0,0,0,0,0,True,False
+DEMO03,universe,2021-01-04,2022-11-04,480,480,480,480,100.0,0,0,0,0,0,0,0,0,0,0,0,0,True,False
+DEMO04,universe,2021-01-04,2022-11-04,480,480,480,480,100.0,0,0,0,0,0,0,0,0,0,0,0,0,True,False
+DEMO05,universe,2021-01-04,2022-11-04,480,480,480,480,100.0,0,0,0,0,0,0,0,0,0,0,0,0,True,False
+DEMO06,universe,2021-01-04,2022-11-04,480,480,480,480,100.0,0,0,0,0,0,0,0,0,0,0,0,0,True,False
+DEMO07,universe,2021-01-04,2022-11-04,480,480,480,480,100.0,0,0,0,0,0,0,0,0,0,0,0,0,True,False
+DEMO08,universe,2021-01-04,2022-11-04,480,480,480,480,100.0,0,0,0,0,0,0,0,0,0,0,0,0,True,False
+DEMOIDX,benchmark,2021-01-04,2022-11-04,480,480,480,480,100.0,0,0,0,0,0,0,0,0,0,0,0,0,True,False

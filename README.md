@@ -56,6 +56,10 @@ file that shows it. The run itself is
 [`reports/paper/paper.md`](reports/paper/paper.md)
 (`config/paper.yml`).
 
+**Grading Milestone 6?** [`submission/milestone6/`](submission/milestone6/) contains
+the integrated technical report, an offline system walkthrough, and a historical
+benchmark evaluation with cost and uncertainty analysis.
+
 [`ROADMAP.md`](ROADMAP.md) is where this goes next. Milestone 5 places
 **paper** orders (local simulation by default; Alpaca paper when configured).
 It still does not place live money.

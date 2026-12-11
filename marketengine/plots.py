@@ -207,7 +207,7 @@ _STRATEGY_COLOURS = {
 
 
 def plot_strategy_equity(returns: pd.DataFrame, path: Path, dpi: int = 150, *,
-                         benchmark: str, cost_bps: float) -> Path:
+                         benchmark: str, cost_bps: float, log_scale: bool = True) -> Path:
     """Growth of $1 for each book. Log scale, benchmark drawn heaviest.
 
     Log, for the same reason as the single-name growth chart: a large
@@ -224,9 +224,10 @@ def plot_strategy_equity(returns: pd.DataFrame, path: Path, dpi: int = 150, *,
         else:
             style = {"color": _STRATEGY_COLOURS.get(name, "#333333"), "linewidth": 1.6}
         ax.plot(curve.index, curve[name], label=name, **style)
-    ax.set_yscale("log")
+    if log_scale:
+        ax.set_yscale("log")
+        ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"${v:,.2f}"))
-    ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     _style_axes(ax, f"Growth of $1 after {cost_bps:g} bp one-way costs", "value of $1")
     ax.legend(ncols=5, fontsize=8, frameon=False, loc="upper left")
     return _save(fig, path, dpi)

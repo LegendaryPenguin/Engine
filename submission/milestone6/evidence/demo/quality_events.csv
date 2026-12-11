@@ -1,0 +1,4 @@
+date,symbol,flag,action,detail
+2021-04-26,DEMO01,MISSING_SESSION,dropped,no vendor bar; max_ffill_days=0
+2021-04-26,DEMO01,OHLC_INCONSISTENT,quarantined,o=60.4198 h=60.6818 l=66.7499 c=60.44
+2021-06-21,DEMO02,MISSING_SESSION,dropped,no vendor bar; max_ffill_days=0

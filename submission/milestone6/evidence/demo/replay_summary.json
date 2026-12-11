@@ -1,0 +1,40 @@
+{
+  "data": "seeded synthetic OHLCV",
+  "python": "3.14.2",
+  "pandas": "3.0.6",
+  "numpy": "2.5.3",
+  "config_sha256": "d183985df130ec0c900e75dbd6d9a2e38599a28d44020ab9d9d86365bc399a64",
+  "raw_parquet_sha256": {
+    "DEMO01": "86361551eef12a878bac7f907c28e37727a194668b938faec3a40a3b077a76b8",
+    "DEMO02": "3e8fcddbbb43cf8767c314ee06aacfd597be0f19a94a42657d947dae57fbff87",
+    "DEMO03": "9781bc1ae62201e1fb05ee204e87921373be1bcfaf9ebc0f7d94898b774b6d36",
+    "DEMO04": "eb57532453d629aca4388ca5079393415b9f2986529ae4ac944e440fb273c6c0",
+    "DEMO05": "6b16e5cd6b12452648a22fd00456aa3444d4591b388c6c7b3ac78e94389e0ca1",
+    "DEMO06": "8633bb4ce32a8e7c1af0566a71dbde3016898222ae5958f3ff45c638df98193d",
+    "DEMO07": "1eea0079d33ac67ab70b7e4b2cee66a978b9f6173af99a17104c1a905efb1344",
+    "DEMO08": "9ad17144119f260936e16ec2d2f337220552be64dc427240cab3e9aaeaf12b82",
+    "DEMOIDX": "405c8ac50136bb1302a9e5b87070c6987ef0d49278a18f4f4987a52a5cfa66ad"
+  },
+  "first_bar": "2021-01-04",
+  "last_bar": "2022-11-04",
+  "symbols": 9,
+  "curated_rows": 4318,
+  "quarantined_rows": 1,
+  "missing_sessions_dropped": 2,
+  "paper": {
+    "broker": "local",
+    "decision_date": "2022-11-04",
+    "strategy": "momentum",
+    "recommendation_actions": {
+      "ADD": 4,
+      "HOLD": 4
+    },
+    "orders": 4,
+    "fills": 4,
+    "fees_usd": 43.7,
+    "cash_usd": 12565.63,
+    "equity_usd": 99956.3,
+    "target_gross": 0.8765291211465702,
+    "reconciliation": "passed"
+  }
+}

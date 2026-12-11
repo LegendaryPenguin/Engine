@@ -1,0 +1,74 @@
+run_id: milestone6
+provider: yfinance
+universe:
+  tickers:
+  - DEMO01
+  - DEMO02
+  - DEMO03
+  - DEMO04
+  - DEMO05
+  - DEMO06
+  - DEMO07
+  - DEMO08
+  benchmark: DEMOIDX
+window:
+  start: '2021-01-04'
+  end: '2022-12-31'
+calendar:
+  align: benchmark
+  max_ffill_days: 0
+analytics:
+  rolling_vol_windows:
+  - 21
+  - 63
+  - 252
+  corr_window: 63
+  risk_free_annual: 0.02
+  trading_days_per_year: 252
+  min_history_days: 250
+  extreme_return_threshold: 0.5
+  extreme_return_vol_units: 8.0
+  quality_vol_window: 20
+  stale_price_sessions: 3
+storage:
+  root: data
+  duckdb_file: marketengine.duckdb
+outputs:
+  figures: true
+  dpi: 150
+strategies:
+  momentum:
+    window: 20
+    skip: 1
+  reversal:
+    return_window: 5
+    vol_window: 20
+  breakout:
+    window: 20
+  portfolio:
+    n_long: 4
+    sizing: inverse_vol
+    vol_window: 20
+    commission_bps: 1
+    slippage_bps: 4
+    cost_bps: 5
+    cost_grid_bps:
+    - 0
+    - 5
+    - 10
+    - 25
+    max_weight: 0.22
+    max_participation: 0.02
+    adv_window: 20
+    assumed_nav_usd: 1000000
+    max_gross_exposure: 0.9
+    rebalance_every: 5
+paper:
+  strategy: momentum
+  broker: local
+  nav_usd: 100000
+  hold_band: 0.01
+  min_trade_weight: 0.002
+  submit_orders: false
+  require_closed_session: true
+  state_dir: data/paper

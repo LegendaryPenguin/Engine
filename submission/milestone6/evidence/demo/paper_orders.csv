@@ -1,0 +1,5 @@
+decision_date,symbol,side,action,delta_weight,notional_usd,shares,price,reason
+2022-11-04,DEMO03,BUY,ADD,0.22,22000,256,85.72207436,score=0.500; rank=5/8; current=0.00% → target=22.00% (Δ=+22.00%); vol=1.17%; new long from cash
+2022-11-04,DEMO04,BUY,ADD,0.22,22000,167,131.4692886,score=0.625; rank=4/8; current=0.00% → target=22.00% (Δ=+22.00%); risk=clip; vol=1.23%; new long from cash
+2022-11-04,DEMO06,BUY,ADD,0.22,22000,126,173.4528442,score=1.000; rank=1/8; current=0.00% → target=22.00% (Δ=+22.00%); risk=clip; vol=1.10%; new long from cash
+2022-11-04,DEMO08,BUY,ADD,0.2165291211,21652.91211,114,189.7841584,score=0.875; rank=2/8; current=0.00% → target=21.65% (Δ=+21.65%); risk=clip; vol=1.45%; new long from cash

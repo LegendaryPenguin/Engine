@@ -1,0 +1,9 @@
+decision_date,symbol,action,score,score_rank,current_weight,target_weight,delta_weight,risk_action,reason
+2022-11-04,DEMO03,ADD,0.5,5,0,0.22,0.22,keep,score=0.500; rank=5/8; current=0.00% → target=22.00% (Δ=+22.00%); vol=1.17%; new long from cash
+2022-11-04,DEMO04,ADD,0.625,4,0,0.22,0.22,clip,score=0.625; rank=4/8; current=0.00% → target=22.00% (Δ=+22.00%); risk=clip; vol=1.23%; new long from cash
+2022-11-04,DEMO06,ADD,1,1,0,0.22,0.22,clip,score=1.000; rank=1/8; current=0.00% → target=22.00% (Δ=+22.00%); risk=clip; vol=1.10%; new long from cash
+2022-11-04,DEMO08,ADD,0.875,2,0,0.2165291211,0.2165291211,clip,score=0.875; rank=2/8; current=0.00% → target=21.65% (Δ=+21.65%); risk=clip; vol=1.45%; new long from cash
+2022-11-04,DEMO01,HOLD,0.25,7,0,0,0,none,score=0.250; rank=7/8; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.14%; within hold_band=1.00%
+2022-11-04,DEMO02,HOLD,0.375,6,0,0,0,none,score=0.375; rank=6/8; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.21%; within hold_band=1.00%
+2022-11-04,DEMO05,HOLD,0.125,8,0,0,0,none,score=0.125; rank=8/8; current=0.00% → target=0.00% (Δ=+0.00%); vol=1.45%; within hold_band=1.00%
+2022-11-04,DEMO07,HOLD,0.75,3,0,0,0,clip,score=0.750; rank=3/8; current=0.00% → target=0.00% (Δ=+0.00%); risk=clip; vol=1.41%; within hold_band=1.00%

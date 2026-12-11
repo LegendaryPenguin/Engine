@@ -1,0 +1,4 @@
+{"decision_date": "2022-11-04", "symbol": "DEMO03", "side": "BUY", "shares": 256, "price": 85.72207435711891, "notional_usd": 21944.85103542244, "cost_usd": 10.97242551771122, "status": "filled", "broker": "local"}
+{"decision_date": "2022-11-04", "symbol": "DEMO04", "side": "BUY", "shares": 167, "price": 131.46928859575087, "notional_usd": 21955.371195490396, "cost_usd": 10.977685597745198, "status": "filled", "broker": "local"}
+{"decision_date": "2022-11-04", "symbol": "DEMO06", "side": "BUY", "shares": 126, "price": 173.45284421123, "notional_usd": 21855.05837061498, "cost_usd": 10.92752918530749, "status": "filled", "broker": "local"}
+{"decision_date": "2022-11-04", "symbol": "DEMO08", "side": "BUY", "shares": 114, "price": 189.78415838184904, "notional_usd": 21635.39405553079, "cost_usd": 10.817697027765394, "status": "filled", "broker": "local"}
