@@ -1,0 +1,16 @@
+{
+  "retrieved_at_utc": "2026-12-11T08:54:09.472805+00:00",
+  "expected_session": "2026-12-10",
+  "rows": 34088,
+  "input_sha256": "92bedf40b3a53fb6086f07ccff3f2d68f7e5139650db2163eff8639a517aaccc",
+  "source": {
+    "provider": "yfinance",
+    "vendor": "Yahoo Finance (unofficial)",
+    "library": "yfinance 1.7.0",
+    "adjustment": "close = as-traded; adj_close = Yahoo 'Adj Close' (splits + dividends, i.e. total return)"
+  },
+  "price_basis": "synthetic total-return dollars; adjusted open reconstructed from daily factor",
+  "policy_sha256": "4cfb024c3a713b4751e42dfc0f6c5abe7d3b5554dcc14aa1ddc10596c4b0bf87",
+  "code_revision": "2478ff42aaea1eed556a4bde46c72cd8a9ef2d22",
+  "workflow_run": "48748920294"
+}
