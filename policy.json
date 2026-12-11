@@ -1,0 +1,16 @@
+{
+  "policy_version": "shadow-etf-v1",
+  "mode": "shadow_only",
+  "universe": ["EEM", "EFA", "GLD", "IEF", "IWM", "SPY", "TLT", "VNQ"],
+  "benchmark": "SPY",
+  "history_start": "2010-01-01",
+  "initial_nav": 100000.0,
+  "gross_exposure": 0.9,
+  "max_weight": 0.3,
+  "cost_bps": 10.0,
+  "pause_drawdown": 0.15,
+  "publication_lag_minutes": 90,
+  "strategy": {"lookback": 126, "skip": 21, "top_n": 4, "rebalance_sessions": 21},
+  "research": {"train_sessions": 756, "test_sessions": 252, "label_sessions": 21, "ridge_alphas": [1.0, 10.0, 100.0]},
+  "auto_promote": false
+}
