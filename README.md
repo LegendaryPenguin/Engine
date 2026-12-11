@@ -1,5 +1,11 @@
 # MarketEngine
 
+**Ongoing research:** [Cloud shadow portfolio and operations](docs/CLOUD_OPERATIONS.md)
+describes scheduled, laptop-independent paper observations and a bounded search
+of 100 rule variations plus three ML baselines. No real-money orders or automatic
+strategy promotion are enabled. [Account status](https://github.com/LegendaryPenguin/Engine/blob/codex/paper-state/STATUS.md)
+and [run history](https://github.com/LegendaryPenguin/Engine/actions/workflows/cloud-paper.yml).
+
 A reproducible daily market-data and analytics pipeline. Point it at a list
 of tickers and it downloads the history, cleans and aligns it, computes
 returns / rolling volatility / correlations / benchmark-relative

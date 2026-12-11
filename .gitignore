@@ -1,5 +1,7 @@
 # Credentials. Never committed; see .env.example for the shape.
 .env
+cloud-state/
+cloud-output/
 
 # Everything the pipeline downloads or derives. All of it is reproducible
 # from the config plus a network connection, so none of it belongs in git.
