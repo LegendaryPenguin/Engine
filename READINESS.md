@@ -2,28 +2,28 @@
 
 **Real money: NOT ENABLED. No date or score automatically changes this.**
 
-Generated 2026-12-11T22:27:42.434208+00:00. Expected market session: 2026-12-10.
+Generated 2026-12-12T12:19:21.336963+00:00. Expected market session: 2026-12-11.
 
-Observed **1 sessions**, including **1 timely** and **0 delayed**. Last observation: 2026-12-10. Executed strategy allocations: **0**.
+Observed **2 sessions**, including **2 timely** and **0 delayed**. Last observation: 2026-12-11. Executed strategy allocations: **1**.
 
 | Simulated book | NAV | Total return | Worst drawdown | Modeled costs |
 |---|---:|---:|---:|---:|
-| frozen_momentum | $100,000.00 | 0.00% | 0.00% | $0.00 |
-| equal_weight | $100,000.00 | 0.00% | 0.00% | $0.00 |
-| spy_hold | $100,000.00 | 0.00% | 0.00% | $0.00 |
+| frozen_momentum | $99,984.14 | -0.02% | -0.02% | $90.00 |
+| equal_weight | $99,967.82 | -0.03% | -0.03% | $90.00 |
+| spy_hold | $100,223.72 | 0.22% | 0.00% | $90.00 |
 
 Returns cover only this fictional account's observed history. Exposure differs across books; these are not risk-matched or after-tax results.
 
 | Check | Status | Evidence or missing work |
 |---|---|---|
 | Account reconciliation | pass | Cash, holdings, costs, returns and checkpoint agree |
-| Latest expected session | pass | Expected 2026-12-10 |
+| Latest expected session | pass | Expected 2026-12-11 |
 | Ten timely observations for first review | collecting | Operational checkpoint only; not evidence of profitability |
 | Forward observation window | collecting | Planning minimum of 40 timely exchange sessions; time alone cannot approve trading |
 | Three executed strategy allocations | collecting | Includes initial entry; review subsequent rebalance behavior |
 | Missed observations | pass | Retrospective catch-up is not uninterrupted forward operation |
 | Drawdown pause | pass | A pause requires review; it is not a capital guarantee |
-| Recent hosted run outcomes | pass | 0 unsuccessful among 2 completed runs in the retrieved window |
+| Recent hosted run outcomes | pass | 0 unsuccessful among 3 completed runs in the retrieved window |
 | Current simulation step | pass | success |
 | User-approved pilot and loss budget | required | Dollar budget, tolerable loss, horizon and jurisdiction remain unset |
 | Broker-paper execution evidence | required | Synthetic marks and offline order rehearsals are not broker executions |

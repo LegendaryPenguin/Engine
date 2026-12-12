@@ -2,13 +2,13 @@
 
 Synthetic research only. No broker orders or real money.
 
-Policy: `shadow-etf-v1`. Last observed session: **2026-12-10**. Observations: 1.
+Policy: `shadow-etf-v1`. Last observed session: **2026-12-11**. Observations: 2.
 
 | Book | Simulated NAV | Cash | Drawdown | State |
 |---|---:|---:|---:|---|
-| frozen_momentum | $100,000.00 | $100,000.00 | 0.00% | observing |
-| equal_weight | $100,000.00 | $100,000.00 | 0.00% | observing |
-| spy_hold | $100,000.00 | $100,000.00 | 0.00% | observing |
+| frozen_momentum | $99,984.14 | $9,910.00 | -0.02% | observing |
+| equal_weight | $99,967.82 | $9,910.00 | -0.03% | observing |
+| spy_hold | $100,223.72 | $9,910.00 | 0.00% | observing |
 
 Latest observation: `observed`. Policy hash: `4cfb024c3a713b4751e42dfc0f6c5abe7d3b5554dcc14aa1ddc10596c4b0bf87`.
 

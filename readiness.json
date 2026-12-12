@@ -1,39 +1,39 @@
 {
-  "generated_at_utc": "2026-12-11T22:27:42.434208+00:00",
+  "generated_at_utc": "2026-12-12T12:19:21.336963+00:00",
   "stage": "paper_research",
   "ready_for_live": false,
-  "expected_session": "2026-12-10",
+  "expected_session": "2026-12-11",
   "account": {
     "first_session": "2026-12-10",
-    "last_session": "2026-12-10",
-    "observations": 1,
-    "timely_observations": 1,
+    "last_session": "2026-12-11",
+    "observations": 2,
+    "timely_observations": 2,
     "delayed_observations": 0,
     "executions": {
-      "frozen_momentum": 0,
-      "equal_weight": 0,
-      "spy_hold": 0
+      "frozen_momentum": 1,
+      "equal_weight": 1,
+      "spy_hold": 1
     },
     "costs": {
-      "frozen_momentum": 0.0,
-      "equal_weight": 0.0,
-      "spy_hold": 0.0
+      "frozen_momentum": 90.0,
+      "equal_weight": 90.0,
+      "spy_hold": 90.0
     },
     "worst_drawdown": {
-      "frozen_momentum": 0.0,
-      "equal_weight": 0.0,
+      "frozen_momentum": -0.00015858860860895607,
+      "equal_weight": -0.0003217905119571318,
       "spy_hold": 0.0
     },
     "nav": {
-      "frozen_momentum": 100000.0,
-      "equal_weight": 100000.0,
-      "spy_hold": 100000.0
+      "frozen_momentum": 99984.1411391391,
+      "equal_weight": 99967.82094880429,
+      "spy_hold": 100223.72089955556
     },
     "paused": false,
     "total_returns": {
-      "frozen_momentum": 0.0,
-      "equal_weight": 0.0,
-      "spy_hold": 0.0
+      "frozen_momentum": -0.00015858860860895607,
+      "equal_weight": -0.0003217905119571318,
+      "spy_hold": 0.002237208995555573
     }
   },
   "gates": [
@@ -45,7 +45,7 @@
     {
       "name": "Latest expected session",
       "status": "pass",
-      "detail": "Expected 2026-12-10"
+      "detail": "Expected 2026-12-11"
     },
     {
       "name": "Ten timely observations for first review",
@@ -75,7 +75,7 @@
     {
       "name": "Recent hosted run outcomes",
       "status": "pass",
-      "detail": "0 unsuccessful among 2 completed runs in the retrieved window"
+      "detail": "0 unsuccessful among 3 completed runs in the retrieved window"
     },
     {
       "name": "Current simulation step",
@@ -109,6 +109,6 @@
     }
   ],
   "code_revision": "7131e53480cf1a1d1d6d84661d2caa61579c0306",
-  "workflow_run": "48889061138",
+  "workflow_run": "48973321833",
   "policy_hash": "4cfb024c3a713b4751e42dfc0f6c5abe7d3b5554dcc14aa1ddc10596c4b0bf87"
 }
