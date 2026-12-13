@@ -85,7 +85,8 @@ def fetch_input(policy: dict, output: Path) -> tuple[pd.DataFrame, pd.DataFrame,
     now = pd.Timestamp.now(tz="UTC")
     sessions, expected = session_calendar(policy["history_start"], now,
                                          policy["publication_lag_minutes"])
-    panel = YFinanceProvider().fetch(policy["universe"], sessions[0].date(), expected.date())
+    provider = YFinanceProvider(require_adjusted=True)
+    panel = provider.fetch(policy["universe"], sessions[0].date(), expected.date())
     close, opening = validate_panel(panel, policy["universe"], sessions, expected)
     # Data snapshot is an expiring run artifact, never copied to the public state branch.
     snapshot = output / "input.parquet"
@@ -94,7 +95,7 @@ def fetch_input(policy: dict, output: Path) -> tuple[pd.DataFrame, pd.DataFrame,
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         "expected_session": str(expected.date()), "rows": len(panel),
         "input_sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
-        "source": YFinanceProvider().describe(),
+        "source": provider.describe(),
         "price_basis": "synthetic total-return dollars; adjusted open reconstructed from daily factor",
     }
     (output / "input_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

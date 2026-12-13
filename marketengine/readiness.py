@@ -30,6 +30,9 @@ def inspect_account(path: Path, policy: dict, policy_hash: str) -> dict:
     if meta["last_session"] != (sessions[-1][0] if sessions else ""):
         raise ValueError("Checkpoint does not match last observation")
     previous = {n: policy["initial_nav"] for n in names}
+    peaks = {n: policy["initial_nav"] for n in names}
+    pauses = {n: False for n in names}
+    last_signals = {n: None for n in names}
     costs = {n: 0.0 for n in names}
     executions = {n: 0 for n in names}
     pending = {n: None for n in names}
@@ -50,6 +53,14 @@ def inspect_account(path: Path, policy: dict, policy_hash: str) -> dict:
                 raise ValueError("NAV does not reconcile")
             if not math.isclose(b["daily_return"], b["nav"] / previous[name] - 1, abs_tol=1e-10):
                 raise ValueError("Return does not reconcile")
+            peaks[name] = max(peaks[name], b["nav"])
+            actual_drawdown = b["nav"] / peaks[name] - 1
+            if not math.isclose(b["drawdown"], actual_drawdown, abs_tol=1e-10):
+                raise ValueError("Drawdown does not reconcile with NAV history")
+            if name == "frozen_momentum" and actual_drawdown <= -policy["pause_drawdown"]:
+                pauses[name] = True
+            if b["paused"] is not pauses[name]:
+                raise ValueError("Pause latch does not reconcile with drawdown history")
             if b["executed_signal"]:
                 if b["executed_signal"]["signal_session"] >= session:
                     raise ValueError("Fill uses a same-session or future signal")
@@ -57,11 +68,14 @@ def inspect_account(path: Path, policy: dict, policy_hash: str) -> dict:
             if b["executed_signal"] != pending[name]:
                 raise ValueError("Executed allocation differs from recorded pending decision")
             if b["next_target"]:
+                if pauses[name]:
+                    raise ValueError("Paused book has a pending allocation")
                 target = b["next_target"]
                 weights = target["target"]
                 if (target["signal_session"] != session or len(weights) != len(policy["universe"]) or
                         not all(math.isfinite(v) and v >= 0 for v in weights) or sum(weights) > .90000001):
                     raise ValueError("Invalid pending allocation")
+                last_signals[name] = target["signal_session"]
             pending[name] = b["next_target"]
             previous[name] = b["nav"]
             costs[name] += b["cost"]
@@ -71,7 +85,9 @@ def inspect_account(path: Path, policy: dict, policy_hash: str) -> dict:
             latest = sessions[-1][1]["books"][name]
             if (not math.isclose(sum(book["values"]) + book["cash"], latest["nav"], abs_tol=1e-6) or
                     not math.isclose(book["total_cost"], costs[name], abs_tol=1e-6) or
-                    book["values"] != latest["values"] or book["pending"] != latest["next_target"]):
+                    book["values"] != latest["values"] or book["pending"] != latest["next_target"] or
+                    not math.isclose(book["peak"], peaks[name], abs_tol=1e-6) or
+                    book["paused"] is not pauses[name] or book["last_signal"] != last_signals[name]):
                 raise ValueError("Persistent account and observation ledger differ")
     return {"first_session": sessions[0][0] if sessions else None,
             "last_session": meta["last_session"] or None, "observations": len(sessions),
@@ -91,6 +107,11 @@ def checkpoint(path: Path, policy: dict, policy_hash: str, expected: str,
         failures.append(str(exc))
     completed = [r for r in (runs or []) if r.get("status") == "completed"]
     bad_runs = [r for r in completed if r.get("conclusion") not in ("success", "skipped")]
+    scheduled_daily = [r for r in completed if r.get("event") == "schedule" and
+                       "17 23 * * 1-5" in r.get("displayTitle", "")]
+    scheduled_successes = sum(r.get("conclusion") == "success" for r in scheduled_daily)
+    scheduled_total = sum(r.get("event") == "schedule" for r in completed)
+    manual_runs = sum(r.get("event") == "workflow_dispatch" for r in completed)
     gates = [
         {"name": "Account reconciliation", "status": "pass" if account else "fail", "detail": "; ".join(failures) or "Cash, holdings, costs, returns and checkpoint agree"},
         {"name": "Latest expected session", "status": "pass" if account and account["last_session"] == expected else "fail", "detail": f"Expected {expected}"},
@@ -100,6 +121,7 @@ def checkpoint(path: Path, policy: dict, policy_hash: str, expected: str,
         {"name": "Missed observations", "status": "pass" if account and not account["delayed_observations"] else "review", "detail": "Retrospective catch-up is not uninterrupted forward operation"},
         {"name": "Drawdown pause", "status": "review" if not account or account["paused"] else "pass", "detail": "A pause requires review; it is not a capital guarantee"},
         {"name": "Recent hosted run outcomes", "status": "unknown" if not completed else ("review" if bad_runs else "pass"), "detail": f"{len(bad_runs)} unsuccessful among {len(completed)} completed runs in the retrieved window"},
+        {"name": "Scheduled daily operation", "status": "pass" if scheduled_successes >= 10 else "collecting", "detail": f"{scheduled_successes} successful identified daily jobs among {scheduled_total} completed scheduled jobs of all modes; {manual_runs} manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold"},
         {"name": "Current simulation step", "status": "fail" if current_outcome == "failure" else ("pass" if current_outcome == "success" else "not_run"), "detail": current_outcome},
         {"name": "User-approved pilot and loss budget", "status": "required", "detail": "Dollar budget, tolerable loss, horizon and jurisdiction remain unset"},
         {"name": "Broker-paper execution evidence", "status": "required", "detail": "Synthetic marks and offline order rehearsals are not broker executions"},
@@ -109,7 +131,9 @@ def checkpoint(path: Path, policy: dict, policy_hash: str, expected: str,
     ]
     return {"generated_at_utc": datetime.now(timezone.utc).isoformat(), "stage": "paper_research",
             "ready_for_live": False, "expected_session": expected, "account": account,
-            "gates": gates, "code_revision": os.environ.get("GITHUB_SHA", "local"),
+            "gates": gates, "scheduled_daily_successes": scheduled_successes, "scheduled_completed_runs": scheduled_total,
+            "manual_completed_runs": manual_runs,
+            "code_revision": os.environ.get("GITHUB_SHA", "local"),
             "workflow_run": os.environ.get("GITHUB_RUN_ID", "local"), "policy_hash": policy_hash}
 
 

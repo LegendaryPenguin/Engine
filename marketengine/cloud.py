@@ -28,6 +28,8 @@ def main() -> None:
         return
     if not state.is_file():
         raise ValueError("State is missing; stop and recover it, never automatically reset")
+    from .readiness import inspect_account
+    inspect_account(state, policy, policy_hash)
     close, opening, manifest = fetch_input(policy, args.output)
     manifest["policy_sha256"] = policy_hash
     manifest["code_revision"] = os.environ.get("GITHUB_SHA", "local-uncommitted")

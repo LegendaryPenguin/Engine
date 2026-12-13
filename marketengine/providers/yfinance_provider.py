@@ -40,11 +40,15 @@ _FIELD_MAP = {
 class YFinanceProvider(PriceProvider):
     name = "yfinance"
 
+    def __init__(self, *, require_adjusted: bool = False):
+        self.require_adjusted = require_adjusted
+
     def describe(self) -> dict[str, str]:
         return {
             "provider": self.name,
             "vendor": "Yahoo Finance (unofficial)",
             "library": f"yfinance {getattr(yf, '__version__', 'unknown')}",
+            "missing_adjusted_policy": "reject" if self.require_adjusted else "fallback_to_close",
             # The adjustment policy is the part that changes the numbers,
             # so it is stated explicitly rather than implied.
             "adjustment": "close = as-traded; adj_close = Yahoo 'Adj Close' "
@@ -92,7 +96,7 @@ class YFinanceProvider(PriceProvider):
             available = [s for s in symbols if s in raw.columns.get_level_values(1)]
             for sym in available:
                 wide = raw.xs(sym, axis=1, level=1)
-                frames.append(self._to_long(wide, sym))
+                frames.append(self._to_long(wide, sym, require_adjusted=self.require_adjusted))
         else:
             # Single symbol, flat columns.
             if len(symbols) != 1:
@@ -100,7 +104,7 @@ class YFinanceProvider(PriceProvider):
                     "yfinance returned flat columns for a multi-symbol request; "
                     "cannot tell the symbols apart"
                 )
-            frames.append(self._to_long(raw, symbols[0]))
+            frames.append(self._to_long(raw, symbols[0], require_adjusted=self.require_adjusted))
 
         frames = [f for f in frames if not f.empty]
         if not frames:
@@ -111,7 +115,7 @@ class YFinanceProvider(PriceProvider):
         return normalise(pd.concat(frames, ignore_index=True), source="yfinance")
 
     @staticmethod
-    def _to_long(wide: pd.DataFrame, symbol: str) -> pd.DataFrame:
+    def _to_long(wide: pd.DataFrame, symbol: str, *, require_adjusted: bool = False) -> pd.DataFrame:
         """One symbol's wide frame -> long rows for `SCHEMA`."""
         out = pd.DataFrame(index=wide.index)
         for yahoo_name, ours in _FIELD_MAP.items():
@@ -124,7 +128,12 @@ class YFinanceProvider(PriceProvider):
         # fallback. It is not silent — the manifest records the vendor's
         # policy and clean.py reports any symbol whose adj_close it had
         # to substitute.
-        out["adj_close"] = out["adj_close"].fillna(out["close"])
+        if require_adjusted:
+            adjusted = pd.to_numeric(out.loc[out["close"].notna(), "adj_close"], errors="coerce")
+            if adjusted.isna().any() or adjusted.le(0).any() or adjusted.isin([float("inf"), float("-inf")]).any():
+                raise ProviderError(f"{symbol}: adjusted close is missing or invalid; refusing a mixed price basis")
+        else:
+            out["adj_close"] = out["adj_close"].fillna(out["close"])
 
         out = out.dropna(subset=["close"], how="all")
         out.index.name = "date"
