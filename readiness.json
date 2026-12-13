@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-12T12:19:21.336963+00:00",
+  "generated_at_utc": "2026-12-13T03:56:24.234227+00:00",
   "stage": "paper_research",
   "ready_for_live": false,
   "expected_session": "2026-12-11",
@@ -75,7 +75,12 @@
     {
       "name": "Recent hosted run outcomes",
       "status": "pass",
-      "detail": "0 unsuccessful among 3 completed runs in the retrieved window"
+      "detail": "0 unsuccessful among 4 completed runs in the retrieved window"
+    },
+    {
+      "name": "Scheduled daily operation",
+      "status": "collecting",
+      "detail": "0 successful identified daily jobs among 1 completed scheduled jobs of all modes; 3 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold"
     },
     {
       "name": "Current simulation step",
@@ -108,7 +113,10 @@
       "detail": "No live order adapter, capital, keys or automatic promotion enabled"
     }
   ],
-  "code_revision": "7131e53480cf1a1d1d6d84661d2caa61579c0306",
-  "workflow_run": "48973321833",
+  "scheduled_daily_successes": 0,
+  "scheduled_completed_runs": 1,
+  "manual_completed_runs": 3,
+  "code_revision": "7b094096ef6f5bd0f96f60da50d274bdd7db27d1",
+  "workflow_run": "49063990513",
   "policy_hash": "4cfb024c3a713b4751e42dfc0f6c5abe7d3b5554dcc14aa1ddc10596c4b0bf87"
 }
