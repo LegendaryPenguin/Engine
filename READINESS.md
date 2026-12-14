@@ -2,7 +2,7 @@
 
 **Real money: NOT ENABLED. No date or score automatically changes this.**
 
-Generated 2026-12-13T05:22:18.705671+00:00. Expected market session: 2026-12-11.
+Generated 2026-12-14T04:00:19.094908+00:00. Expected market session: 2026-12-11.
 
 Observed **2 sessions**, including **2 timely** and **0 delayed**. Last observation: 2026-12-11. Executed strategy allocations: **1**.
 
@@ -23,9 +23,9 @@ Returns cover only this fictional account's observed history. Exposure differs a
 | Three executed strategy allocations | collecting | Includes initial entry; review subsequent rebalance behavior |
 | Missed observations | pass | Retrospective catch-up is not uninterrupted forward operation |
 | Drawdown pause | pass | A pause requires review; it is not a capital guarantee |
-| Recent hosted run outcomes | pass | 0 unsuccessful among 6 completed runs in the retrieved window |
-| Scheduled daily operation | collecting | 0 successful identified daily jobs among 2 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold |
-| Current simulation step | pass | success |
+| Recent hosted run outcomes | pass | 0 unsuccessful among 7 completed runs in the retrieved window |
+| Scheduled daily operation | collecting | 0 successful identified daily jobs among 3 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold |
+| Current simulation step | not_run | skipped |
 | User-approved pilot and loss budget | required | Dollar budget, tolerable loss, horizon and jurisdiction remain unset |
 | Broker-paper execution evidence | required | Synthetic marks and offline order rehearsals are not broker executions |
 | Taxable-account and crypto integration | required | FIFO foundation exists separately; actual tax lots, corporate actions and Gemini remain unconnected |
