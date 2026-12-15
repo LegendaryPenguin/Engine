@@ -2,30 +2,30 @@
 
 **Real money: NOT ENABLED. No date or score automatically changes this.**
 
-Generated 2026-12-15T10:21:37.690945+00:00. Expected market session: 2026-12-14.
+Generated 2026-12-15T16:46:21.254797+00:00. Expected market session: 2026-12-14.
 
-Observed **2 sessions**, including **2 timely** and **0 delayed**. Last observation: 2026-12-11. Executed strategy allocations: **1**.
+Observed **3 sessions**, including **3 timely** and **0 delayed**. Last observation: 2026-12-14. Executed strategy allocations: **1**.
 
 | Simulated book | NAV | Total return | Worst drawdown | Modeled costs |
 |---|---:|---:|---:|---:|
-| frozen_momentum | $99,984.14 | -0.02% | -0.02% | $90.00 |
-| equal_weight | $99,967.82 | -0.03% | -0.03% | $90.00 |
-| spy_hold | $100,223.72 | 0.22% | 0.00% | $90.00 |
+| frozen_momentum | $99,316.04 | -0.68% | -0.68% | $90.00 |
+| equal_weight | $99,402.59 | -0.60% | -0.60% | $90.00 |
+| spy_hold | $99,217.23 | -0.78% | -1.00% | $90.00 |
 
 Returns cover only this fictional account's observed history. Exposure differs across books; these are not risk-matched or after-tax results.
 
 | Check | Status | Evidence or missing work |
 |---|---|---|
 | Account reconciliation | pass | Cash, holdings, costs, returns and checkpoint agree |
-| Latest expected session | fail | Expected 2026-12-14 |
+| Latest expected session | pass | Expected 2026-12-14 |
 | Ten timely observations for first review | collecting | Operational checkpoint only; not evidence of profitability |
 | Forward observation window | collecting | Planning minimum of 40 timely exchange sessions; time alone cannot approve trading |
 | Three executed strategy allocations | collecting | Includes initial entry; review subsequent rebalance behavior |
 | Missed observations | pass | Retrospective catch-up is not uninterrupted forward operation |
 | Drawdown pause | pass | A pause requires review; it is not a capital guarantee |
-| Recent hosted run outcomes | pass | 0 unsuccessful among 8 completed runs in the retrieved window |
-| Scheduled daily operation | collecting | 0 successful identified daily jobs among 4 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold |
-| Current simulation step | not_run | skipped |
+| Recent hosted run outcomes | review | 1 unsuccessful among 9 completed runs in the retrieved window |
+| Scheduled daily operation | collecting | 0 successful identified daily jobs among 5 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold |
+| Current simulation step | pass | success |
 | User-approved pilot and loss budget | required | Dollar budget, tolerable loss, horizon and jurisdiction remain unset |
 | Broker-paper execution evidence | required | Synthetic marks and offline order rehearsals are not broker executions |
 | Taxable-account and crypto integration | required | FIFO foundation exists separately; actual tax lots, corporate actions and Gemini remain unconnected |
