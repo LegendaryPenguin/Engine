@@ -2,7 +2,7 @@
 
 **Real money: NOT ENABLED. No date or score automatically changes this.**
 
-Generated 2026-12-14T04:00:19.094908+00:00. Expected market session: 2026-12-11.
+Generated 2026-12-15T10:21:37.690945+00:00. Expected market session: 2026-12-14.
 
 Observed **2 sessions**, including **2 timely** and **0 delayed**. Last observation: 2026-12-11. Executed strategy allocations: **1**.
 
@@ -17,14 +17,14 @@ Returns cover only this fictional account's observed history. Exposure differs a
 | Check | Status | Evidence or missing work |
 |---|---|---|
 | Account reconciliation | pass | Cash, holdings, costs, returns and checkpoint agree |
-| Latest expected session | pass | Expected 2026-12-11 |
+| Latest expected session | fail | Expected 2026-12-14 |
 | Ten timely observations for first review | collecting | Operational checkpoint only; not evidence of profitability |
 | Forward observation window | collecting | Planning minimum of 40 timely exchange sessions; time alone cannot approve trading |
 | Three executed strategy allocations | collecting | Includes initial entry; review subsequent rebalance behavior |
 | Missed observations | pass | Retrospective catch-up is not uninterrupted forward operation |
 | Drawdown pause | pass | A pause requires review; it is not a capital guarantee |
-| Recent hosted run outcomes | pass | 0 unsuccessful among 7 completed runs in the retrieved window |
-| Scheduled daily operation | collecting | 0 successful identified daily jobs among 3 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold |
+| Recent hosted run outcomes | pass | 0 unsuccessful among 8 completed runs in the retrieved window |
+| Scheduled daily operation | collecting | 0 successful identified daily jobs among 4 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold |
 | Current simulation step | not_run | skipped |
 | User-approved pilot and loss budget | required | Dollar budget, tolerable loss, horizon and jurisdiction remain unset |
 | Broker-paper execution evidence | required | Synthetic marks and offline order rehearsals are not broker executions |
