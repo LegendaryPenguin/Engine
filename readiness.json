@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-15T16:46:21.254797+00:00",
+  "generated_at_utc": "2026-12-16T06:08:51.595992+00:00",
   "stage": "paper_research",
   "ready_for_live": false,
-  "expected_session": "2026-12-14",
+  "expected_session": "2026-12-15",
   "account": {
     "first_session": "2026-12-10",
     "last_session": "2026-12-14",
@@ -44,8 +44,8 @@
     },
     {
       "name": "Latest expected session",
-      "status": "pass",
-      "detail": "Expected 2026-12-14"
+      "status": "fail",
+      "detail": "Expected 2026-12-15"
     },
     {
       "name": "Ten timely observations for first review",
@@ -75,17 +75,17 @@
     {
       "name": "Recent hosted run outcomes",
       "status": "review",
-      "detail": "1 unsuccessful among 9 completed runs in the retrieved window"
+      "detail": "1 unsuccessful among 10 completed runs in the retrieved window"
     },
     {
       "name": "Scheduled daily operation",
       "status": "collecting",
-      "detail": "0 successful identified daily jobs among 5 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold"
+      "detail": "1 successful identified daily jobs among 6 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold"
     },
     {
       "name": "Current simulation step",
-      "status": "pass",
-      "detail": "success"
+      "status": "not_run",
+      "detail": "skipped"
     },
     {
       "name": "User-approved pilot and loss budget",
@@ -113,10 +113,10 @@
       "detail": "No live order adapter, capital, keys or automatic promotion enabled"
     }
   ],
-  "scheduled_daily_successes": 0,
-  "scheduled_completed_runs": 5,
+  "scheduled_daily_successes": 1,
+  "scheduled_completed_runs": 6,
   "manual_completed_runs": 4,
   "code_revision": "7b094096ef6f5bd0f96f60da50d274bdd7db27d1",
-  "workflow_run": "49593412693",
+  "workflow_run": "49732184218",
   "policy_hash": "4cfb024c3a713b4751e42dfc0f6c5abe7d3b5554dcc14aa1ddc10596c4b0bf87"
 }

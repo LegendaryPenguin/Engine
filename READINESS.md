@@ -2,7 +2,7 @@
 
 **Real money: NOT ENABLED. No date or score automatically changes this.**
 
-Generated 2026-12-15T16:46:21.254797+00:00. Expected market session: 2026-12-14.
+Generated 2026-12-16T06:08:51.595992+00:00. Expected market session: 2026-12-15.
 
 Observed **3 sessions**, including **3 timely** and **0 delayed**. Last observation: 2026-12-14. Executed strategy allocations: **1**.
 
@@ -17,15 +17,15 @@ Returns cover only this fictional account's observed history. Exposure differs a
 | Check | Status | Evidence or missing work |
 |---|---|---|
 | Account reconciliation | pass | Cash, holdings, costs, returns and checkpoint agree |
-| Latest expected session | pass | Expected 2026-12-14 |
+| Latest expected session | fail | Expected 2026-12-15 |
 | Ten timely observations for first review | collecting | Operational checkpoint only; not evidence of profitability |
 | Forward observation window | collecting | Planning minimum of 40 timely exchange sessions; time alone cannot approve trading |
 | Three executed strategy allocations | collecting | Includes initial entry; review subsequent rebalance behavior |
 | Missed observations | pass | Retrospective catch-up is not uninterrupted forward operation |
 | Drawdown pause | pass | A pause requires review; it is not a capital guarantee |
-| Recent hosted run outcomes | review | 1 unsuccessful among 9 completed runs in the retrieved window |
-| Scheduled daily operation | collecting | 0 successful identified daily jobs among 5 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold |
-| Current simulation step | pass | success |
+| Recent hosted run outcomes | review | 1 unsuccessful among 10 completed runs in the retrieved window |
+| Scheduled daily operation | collecting | 1 successful identified daily jobs among 6 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold |
+| Current simulation step | not_run | skipped |
 | User-approved pilot and loss budget | required | Dollar budget, tolerable loss, horizon and jurisdiction remain unset |
 | Broker-paper execution evidence | required | Synthetic marks and offline order rehearsals are not broker executions |
 | Taxable-account and crypto integration | required | FIFO foundation exists separately; actual tax lots, corporate actions and Gemini remain unconnected |
