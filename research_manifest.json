@@ -1,8 +1,8 @@
 {
-  "retrieved_at_utc": "2026-12-13T05:22:13.561925+00:00",
-  "expected_session": "2026-12-11",
-  "rows": 34096,
-  "input_sha256": "3e03de32887a2c618d62ff645ffeeb493901238db33c28353bd58292bdc4c281",
+  "retrieved_at_utc": "2026-12-19T17:50:30.114251+00:00",
+  "expected_session": "2026-12-18",
+  "rows": 34136,
+  "input_sha256": "653ec2797592a120a40acb30df4b45195d5348f6bba7636f7f734b38fe6e55c1",
   "source": {
     "provider": "yfinance",
     "vendor": "Yahoo Finance (unofficial)",
@@ -13,5 +13,5 @@
   "price_basis": "synthetic total-return dollars; adjusted open reconstructed from daily factor",
   "policy_sha256": "4cfb024c3a713b4751e42dfc0f6c5abe7d3b5554dcc14aa1ddc10596c4b0bf87",
   "code_revision": "7b094096ef6f5bd0f96f60da50d274bdd7db27d1",
-  "workflow_run": "49071233365"
+  "workflow_run": "50519626410"
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-19T17:19:33.167529+00:00",
+  "generated_at_utc": "2026-12-19T17:50:35.698134+00:00",
   "stage": "paper_research",
   "ready_for_live": false,
   "expected_session": "2026-12-18",
@@ -75,17 +75,17 @@
     {
       "name": "Recent hosted run outcomes",
       "status": "review",
-      "detail": "7 unsuccessful among 18 completed runs in the retrieved window"
+      "detail": "8 unsuccessful among 19 completed runs in the retrieved window"
     },
     {
       "name": "Scheduled daily operation",
       "status": "collecting",
-      "detail": "2 successful identified daily jobs among 14 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold"
+      "detail": "2 successful identified daily jobs among 15 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold"
     },
     {
       "name": "Current simulation step",
-      "status": "not_run",
-      "detail": "skipped"
+      "status": "pass",
+      "detail": "success"
     },
     {
       "name": "User-approved pilot and loss budget",
@@ -114,9 +114,9 @@
     }
   ],
   "scheduled_daily_successes": 2,
-  "scheduled_completed_runs": 14,
+  "scheduled_completed_runs": 15,
   "manual_completed_runs": 4,
   "code_revision": "7b094096ef6f5bd0f96f60da50d274bdd7db27d1",
-  "workflow_run": "50516405015",
+  "workflow_run": "50519626410",
   "policy_hash": "4cfb024c3a713b4751e42dfc0f6c5abe7d3b5554dcc14aa1ddc10596c4b0bf87"
 }
