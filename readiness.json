@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2026-12-23T19:20:53.786002+00:00",
+  "generated_at_utc": "2026-12-24T03:14:28.027991+00:00",
   "stage": "paper_research",
   "ready_for_live": false,
-  "expected_session": "2026-12-22",
+  "expected_session": "2026-12-23",
   "account": {
     "first_session": "2026-12-10",
-    "last_session": "2026-12-21",
-    "observations": 8,
+    "last_session": "2026-12-23",
+    "observations": 10,
     "timely_observations": 3,
-    "delayed_observations": 5,
+    "delayed_observations": 7,
     "executions": {
       "frozen_momentum": 1,
       "equal_weight": 1,
@@ -25,15 +25,15 @@
       "spy_hold": -0.021362447706005705
     },
     "nav": {
-      "frozen_momentum": 101871.89495689548,
-      "equal_weight": 100520.16312007152,
-      "spy_hold": 103882.78235282714
+      "frozen_momentum": 102511.32548370965,
+      "equal_weight": 100711.61637811182,
+      "spy_hold": 104263.05455168863
     },
     "paused": false,
     "total_returns": {
-      "frozen_momentum": 0.018718949568954812,
-      "equal_weight": 0.005201631200715262,
-      "spy_hold": 0.0388278235282713
+      "frozen_momentum": 0.025113254837096477,
+      "equal_weight": 0.007116163781118123,
+      "spy_hold": 0.042630545516886276
     }
   },
   "gates": [
@@ -44,8 +44,8 @@
     },
     {
       "name": "Latest expected session",
-      "status": "fail",
-      "detail": "Expected 2026-12-22"
+      "status": "pass",
+      "detail": "Expected 2026-12-23"
     },
     {
       "name": "Ten timely observations for first review",
@@ -75,17 +75,17 @@
     {
       "name": "Recent hosted run outcomes",
       "status": "review",
-      "detail": "12 unsuccessful among 25 completed runs in the retrieved window"
+      "detail": "13 unsuccessful among 26 completed runs in the retrieved window"
     },
     {
       "name": "Scheduled daily operation",
       "status": "collecting",
-      "detail": "3 successful identified daily jobs among 21 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold"
+      "detail": "3 successful identified daily jobs among 22 completed scheduled jobs of all modes; 4 manual runs. Older unlabeled jobs and health checks do not count toward the daily threshold"
     },
     {
       "name": "Current simulation step",
-      "status": "not_run",
-      "detail": "skipped"
+      "status": "pass",
+      "detail": "success"
     },
     {
       "name": "User-approved pilot and loss budget",
@@ -114,9 +114,9 @@
     }
   ],
   "scheduled_daily_successes": 3,
-  "scheduled_completed_runs": 21,
+  "scheduled_completed_runs": 22,
   "manual_completed_runs": 4,
   "code_revision": "7b094096ef6f5bd0f96f60da50d274bdd7db27d1",
-  "workflow_run": "51417331455",
+  "workflow_run": "51498468864",
   "policy_hash": "4cfb024c3a713b4751e42dfc0f6c5abe7d3b5554dcc14aa1ddc10596c4b0bf87"
 }
